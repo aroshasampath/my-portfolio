@@ -7,7 +7,7 @@ import profileImg from "../assets/profile.jpg";
 function Hero() {
   const stats = [
     { label: "Certifications", value: "7+", icon: <FaAward className="text-cyan-400" /> },
-    { label: "Featured Projects", value: "3+", icon: <FaShieldAlt className="text-green-400" /> },
+    { label: "GitHub Projects", value: "10+", icon: <FaShieldAlt className="text-green-400" /> },
     { label: "University", value: "SLIIT", icon: <FaGraduationCap className="text-cyan-400" /> },
   ];
 
@@ -58,11 +58,13 @@ function Hero() {
               <span className="text-slate-400 mr-2.5">Focus:</span>
               <TypeAnimation
                 sequence={[
+                  "Cyber Security & DevSecOps",
+                  1800,
+                  "Secure Full-Stack Developer",
+                  1800,
+                  "AI Security & CTF Builder",
+                  1800,
                   "Ethical Hacking Enthusiast",
-                  1800,
-                  "Secure Web Developer",
-                  1800,
-                  "Network Security Learner",
                   1800,
                 ]}
                 wrapper="span"
@@ -73,7 +75,7 @@ function Hero() {
             </div>
 
             <p className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg lg:mx-0">
-              Passionate about cybersecurity defense, vulnerability assessment, and developing resilient full-stack applications. Dedicated to continuous learning and building secure digital architectures.
+              Passionate about cybersecurity defense, DevSecOps automation, AI-powered threat detection, and developing resilient full-stack applications. Dedicated to continuous learning and building secure digital architectures.
             </p>
 
             {/* Action Buttons */}

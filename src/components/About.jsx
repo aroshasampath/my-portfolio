@@ -5,13 +5,13 @@ function About() {
   const highlights = [
     {
       icon: <FaShieldAlt className="text-cyan-400 text-lg" />,
-      title: "Defensive & Offensive Security",
-      desc: "Ethical hacking, penetration testing, and vulnerability mitigation.",
+      title: "Offensive Security & DevSecOps",
+      desc: "Penetration testing, CTF challenge design, AI phishing detection, and automated SAST/CI-CD pipelines.",
     },
     {
       icon: <FaCodeBranch className="text-green-400 text-lg" />,
-      title: "Secure Full-Stack Web Development",
-      desc: "Modern React and MERN stack systems with robust authentication.",
+      title: "Secure Full-Stack & AI Systems",
+      desc: "Next.js, TypeScript, MERN stack, Cloudflare Workers, and Supabase architectures with robust auth.",
     },
     {
       icon: <FaGraduationCap className="text-cyan-400 text-lg" />,
@@ -96,10 +96,10 @@ function About() {
             <p className="mt-4 leading-relaxed text-slate-300">
               My technical interests include{" "}
               <span className="text-green-400 font-medium">ethical hacking</span>,{" "}
-              <span className="text-green-400 font-medium">network defense</span>,{" "}
-              <span className="text-green-400 font-medium">vulnerability assessment</span>, and{" "}
-              <span className="text-green-400 font-medium">secure software development</span>. 
-              Through university coursework, self-driven research, and hands-on lab projects, I continuously refine both my technical acumen and critical problem-solving skills.
+              <span className="text-green-400 font-medium">DevSecOps &amp; SAST pipelines</span>,{" "}
+              <span className="text-green-400 font-medium">AI-powered threat detection</span>, and{" "}
+              <span className="text-green-400 font-medium">secure full-stack development</span>. 
+              Through university coursework, CTF engineering, and hands-on open-source projects on GitHub, I continuously refine both my technical acumen and critical problem-solving skills.
             </p>
 
             <div className="mt-6 rounded-2xl border border-cyan-500/20 bg-slate-950/70 p-4">

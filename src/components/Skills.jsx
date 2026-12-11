@@ -23,7 +23,7 @@ import {
   FaComments,
   FaGraduationCap,
 } from "react-icons/fa";
-import { SiSplunk } from "react-icons/si";
+import { SiSplunk, SiTypescript, SiNextdotjs, SiDocker, SiCloudflare, SiSupabase, SiGithubactions, SiFlask } from "react-icons/si";
 import { VscCode } from "react-icons/vsc";
 
 const skillGroups = [
@@ -37,7 +37,9 @@ const skillGroups = [
       { name: "Network Security", icon: <FaNetworkWired className="text-teal-400" /> },
       { name: "Vulnerability Assessment", icon: <FaBug className="text-emerald-400" /> },
       { name: "Penetration Testing", icon: <FaShieldAlt className="text-cyan-400" /> },
-      { name: "Linux Security", icon: <FaLinux className="text-green-400" /> },
+      { name: "DevSecOps & SAST", icon: <FaCode className="text-green-400" /> },
+      { name: "CTF & Forensics", icon: <FaUserSecret className="text-teal-400" /> },
+      { name: "Phishing & Threat Analysis", icon: <FaLock className="text-emerald-400" /> },
     ],
   },
   {
@@ -46,8 +48,12 @@ const skillGroups = [
     icon: <FaCode className="text-green-400" />,
     skills: [
       { name: "React", icon: <FaReact className="text-cyan-400" /> },
+      { name: "Next.js", icon: <SiNextdotjs className="text-white" /> },
+      { name: "TypeScript", icon: <SiTypescript className="text-cyan-400" /> },
       { name: "Python", icon: <FaPython className="text-teal-400" /> },
+      { name: "Flask", icon: <SiFlask className="text-slate-200" /> },
       { name: "MERN Full Stack", icon: <FaCode className="text-green-400" /> },
+      { name: "C / Socket Programming", icon: <FaTerminal className="text-cyan-400" /> },
       { name: "SQL", icon: <FaDatabase className="text-cyan-400" /> },
       { name: "Java", icon: <FaJava className="text-teal-400" /> },
     ],
@@ -58,6 +64,10 @@ const skillGroups = [
     icon: <FaTools className="text-cyan-400" />,
     skills: [
       { name: "Linux", icon: <FaLinux className="text-green-400" /> },
+      { name: "Docker", icon: <SiDocker className="text-cyan-400" /> },
+      { name: "GitHub Actions", icon: <SiGithubactions className="text-teal-400" /> },
+      { name: "Cloudflare Workers", icon: <SiCloudflare className="text-orange-400" /> },
+      { name: "Supabase", icon: <SiSupabase className="text-emerald-400" /> },
       { name: "Splunk", icon: <SiSplunk className="text-cyan-400" /> },
       { name: "Git", icon: <FaGitAlt className="text-teal-400" /> },
       { name: "GitHub", icon: <FaGithub className="text-white" /> },
