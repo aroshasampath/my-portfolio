@@ -1,19 +1,9 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  FaGithub,
-  FaCheckCircle,
-  FaExternalLinkAlt,
-  FaShieldAlt,
-  FaFlag,
-  FaRobot,
-  FaServer,
-  FaCodeBranch,
-  FaWallet,
-} from "react-icons/fa";
-import portfolioImg from "../assets/portfolio.png";
-import crystalBeautyImg from "../assets/crystal-beauty.png";
-import cyberscanImg from "../assets/cyberscanImage.png";
+import { FaGithub, FaArrowRight, FaPlus, FaRobot, FaShieldAlt, FaFlag, FaServer, FaCodeBranch, FaWallet } from "react-icons/fa";
+import portfolioImg from "../assets/portfolio.jpg";
+import crystalBeautyImg from "../assets/crystal-beauty.jpg";
+import cyberscanImg from "../assets/cyberscanImage.jpg";
 
 const projects = [
   {
@@ -21,122 +11,116 @@ const projects = [
     badge: "AI & Full-Stack",
     category: "fullstack",
     description:
-      "An autonomous, cloud-first AI business organization platform featuring a Next.js executive control center, Cloudflare Workers runtime, Google Gemini AI engine, and authorized VAPT operations.",
+      "An autonomous, cloud-first AI business organization platform with a Next.js executive control center, a Cloudflare Workers runtime, Google Gemini as the AI engine, and authorized VAPT operations.",
     highlights: [
-      "Multi-tenant Next.js (App Router) & TypeScript executive control center",
-      "Cloudflare Workers API, RBAC, Tool Gateway & scheduled agent ticks",
+      "Multi-tenant Next.js (App Router) & TypeScript control center",
+      "Cloudflare Workers API, RBAC, tool gateway & scheduled agent ticks",
       "Supabase PostgreSQL with Row Level Security & append-only audit logs",
     ],
     tech: ["TypeScript", "Next.js", "Cloudflare Workers", "Gemini API", "Supabase"],
     github: "https://github.com/aroshasampath/Nexora-AI-Office",
-    icon: <FaRobot className="text-4xl text-cyan-400" />,
-    accent: "from-cyan-500/20 via-teal-500/10 to-slate-950",
+    Icon: FaRobot,
   },
   {
-    title: "PhishX.AI – Phishing Detection Platform",
+    title: "PhishX.AI",
     badge: "AI Security",
     category: "security",
     description:
-      "An AI-powered cybersecurity phishing detection system that analyzes emails, URLs, domains, attachments, and screenshots using rule-based intelligence, Tesseract OCR, and heuristic scoring.",
+      "A phishing detection platform that analyses emails, URLs, domains, attachments and screenshots using rule-based intelligence, Tesseract OCR and heuristic scoring.",
     highlights: [
-      "Email header (SPF/DKIM/DMARC), EML parsing & attachment scanning",
-      "URL & domain intelligence with lookalike & Punycode attack detection",
-      "Screenshot OCR extraction & 0–100 combined AI risk scoring engine",
+      "Email header (SPF/DKIM/DMARC) & EML parsing, attachment scanning",
+      "Lookalike-domain and Punycode attack detection",
+      "Screenshot OCR and a combined 0\u2013100 risk score",
     ],
-    tech: ["Python", "JavaScript", "Tesseract OCR", "HTML/CSS", "NLP Heuristics"],
+    tech: ["Python", "JavaScript", "Tesseract OCR", "HTML/CSS"],
     github: "https://github.com/aroshasampath/PhishX.AI",
-    icon: <FaShieldAlt className="text-4xl text-green-400" />,
-    accent: "from-green-500/20 via-cyan-500/10 to-slate-950",
+    Icon: FaShieldAlt,
   },
   {
-    title: "CyberLearn CTF Platform",
+    title: "CyberLearn CTF",
     badge: "Penetration Testing",
     category: "security",
     description:
-      "A progressive 6-stage educational Capture The Flag (CTF) platform developed for IE3132 Penetration Testing at SLIIT, covering steganography, web flaws, cryptography, forensics, and Linux security.",
+      "A progressive six-stage Capture The Flag platform built for the IE3132 Penetration Testing module at SLIIT \u2014 steganography, web flaws, cryptography, forensics, networking and Linux security.",
     highlights: [
-      "Six progressive security challenges with flag verification & stage unlocking",
-      "Complete user account management & artefact investigation workflow",
-      "Built with Python Flask, Jinja2, SQLite & Kali Linux environments",
+      "Six chained challenges with flag verification & stage unlocking",
+      "Account management and artefact-investigation workflow",
+      "Flask, Jinja2 and SQLite, analysed from a Kali Linux environment",
     ],
     tech: ["Python", "Flask", "SQLite", "Jinja2", "Kali Linux"],
     github: "https://github.com/aroshasampath/cyberlearnCTF",
-    icon: <FaFlag className="text-4xl text-cyan-400" />,
-    accent: "from-cyan-500/20 via-emerald-500/10 to-slate-950",
+    Icon: FaFlag,
   },
   {
-    title: "DVWA DevSecOps Security Pipeline",
+    title: "DVWA DevSecOps Pipeline",
     badge: "DevSecOps",
     category: "security",
     description:
-      "An automated DevSecOps CI/CD security pipeline built around Damn Vulnerable Web Application (DVWA), integrating SAST scanning, containerization, and shift-left security checks.",
+      "An automated DevSecOps CI/CD pipeline around Damn Vulnerable Web Application, combining SAST scanning, containerisation and shift-left security checks.",
     highlights: [
-      "Automated CodeQL & ShiftLeft static security analysis workflows",
-      "Containerized Docker build & image security pipeline via GitHub Actions",
-      "Automated pytest security & vulnerability verification checks",
+      "CodeQL & ShiftLeft static analysis workflows",
+      "Docker image build pipeline via GitHub Actions",
+      "Automated pytest verification checks",
     ],
-    tech: ["GitHub Actions", "CodeQL", "Docker", "ShiftLeft", "PHP / Python"],
+    tech: ["GitHub Actions", "CodeQL", "Docker", "ShiftLeft", "PHP"],
     github: "https://github.com/aroshasampath/DVWA-DevSecOps-Security-Pipeline",
-    icon: <FaCodeBranch className="text-4xl text-teal-400" />,
-    accent: "from-teal-500/20 via-cyan-500/10 to-slate-950",
+    Icon: FaCodeBranch,
   },
   {
-    title: "CyberScan Pro Vulnerability Scanner",
+    title: "CyberScan Pro",
     badge: "Cyber Security",
     category: "security",
     description:
-      "A modern Python-based vulnerability assessment suite equipped with a GUI dashboard for proactive network and service reconnaissance.",
+      "A Python vulnerability assessment suite with a GUI dashboard for network and service reconnaissance, built for educational and authorized testing.",
     highlights: [
-      "Multi-threaded socket port scanning & banner grabbing",
-      "HTTP security header analysis & CVE detection",
-      "Automated TXT, CSV, HTML, & PDF report generation",
+      "Multi-threaded port scanning & banner grabbing",
+      "HTTP security-header analysis with risk classification",
+      "TXT, CSV, HTML and PDF report export",
     ],
     tech: ["Python", "CustomTkinter", "Sockets", "Multi-threading", "ReportLab"],
     github: "https://github.com/aroshasampath/Python-based-vulnerability-scanner",
     image: cyberscanImg,
   },
   {
-    title: "LendFlow – Loan Management System",
+    title: "LendFlow",
     badge: "Full-Stack MERN",
     category: "fullstack",
     description:
-      "An enterprise-grade, mobile-first MERN stack application for peer-to-peer loan management, repayment tracking, immutable financial auditing, and real-time portfolio analytics.",
+      "A mobile-first MERN application for peer-to-peer loan management, repayment tracking, immutable financial auditing and real-time portfolio analytics.",
     highlights: [
-      "MFA, JWT authentication & cookie rotation with STRIDE threat modeling",
-      "Idempotent repayment tracking & immutable financial audit trail",
-      "Responsive Fintech UI/UX with real-time dashboard & notifications",
+      "MFA, JWT auth and cookie rotation, with STRIDE threat modelling",
+      "Idempotent repayments and an immutable audit trail",
+      "Real-time dashboard and notification engine",
     ],
     tech: ["React", "Node.js", "Express", "MongoDB", "JWT & MFA"],
     github: "https://github.com/aroshasampath/LendFlow",
-    icon: <FaWallet className="text-4xl text-green-400" />,
-    accent: "from-emerald-500/20 via-teal-500/10 to-slate-950",
+    Icon: FaWallet,
   },
   {
-    title: "Secure Multiprocess TCP Server",
+    title: "Secure TCP Server",
     badge: "Network Security",
     category: "security",
     description:
-      "A concurrent multiprocess TCP server in C with a Python client built for IE2102 Network Programming, featuring salted password hashing, session tokens, and audit logging.",
+      "A concurrent multiprocess TCP server in C with a Python client, built for IE2102 Network Programming with salted password hashing, session tokens and audit logging.",
     highlights: [
-      "Concurrent client handling using Linux fork() and waitpid() syscalls",
-      "Salted password hashing, session tokens, rate limiting & login lockout",
-      "Persistent audit logging recording IP, port, PID, user & commands",
+      "Concurrent clients through fork() and waitpid()",
+      "Salted hashing, session tokens, rate limiting & lockout",
+      "Audit log of IP, port, PID, user and commands",
     ],
     tech: ["C", "Python", "TCP Sockets", "Linux Syscalls", "Makefile"],
     github: "https://github.com/aroshasampath/tcp-server-with-authentication",
-    icon: <FaServer className="text-4xl text-cyan-400" />,
-    accent: "from-cyan-500/20 via-blue-500/10 to-slate-950",
+    Icon: FaServer,
   },
   {
-    title: "Crystal Beauty E-Commerce Platform",
+    title: "Crystal Beauty",
     badge: "Full-Stack MERN",
     category: "fullstack",
     description:
-      "A full-stack e-commerce web application with customer shopping flows, role-based access control, Supabase image storage, and an administrative management portal.",
+      "A full-stack e-commerce app with customer shopping flows, role-based access, Supabase image storage and an admin portal for products, users and orders.",
     highlights: [
-      "Secure user authentication with password hashing & session control",
-      "Admin dashboard for product, user, and order management",
-      "RESTful backend API with MongoDB & Supabase storage integration",
+      "Password hashing and protected sessions",
+      "Admin dashboard for products, users and orders",
+      "REST API on MongoDB with Supabase storage",
     ],
     tech: ["React", "Node.js", "Express", "MongoDB", "Supabase"],
     github: "https://github.com/aroshasampath/crystal-frontend",
@@ -144,184 +128,149 @@ const projects = [
     image: crystalBeautyImg,
   },
   {
-    title: "Personal Portfolio Website",
+    title: "This Portfolio",
     badge: "Web Development",
     category: "fullstack",
     description:
-      "A high-performance, cyber-themed portfolio engineered with React and Tailwind CSS, featuring smooth micro-animations and complete SEO optimization.",
-    highlights: [
-      "Responsive cyber-inspired aesthetic & glassmorphism",
-      "Structured data JSON-LD schema & Open Graph support",
-      "Interactive Framer Motion layouts and transitions",
-    ],
-    tech: ["React", "Tailwind CSS", "Framer Motion", "SEO & UI/UX"],
+      "The site you are looking at \u2014 React, Tailwind and Framer Motion, designed from scratch with an editorial look and full SEO support.",
+    highlights: ["Hand-built editorial design system", "JSON-LD structured data & Open Graph", "Framer Motion transitions"],
+    tech: ["React", "Tailwind CSS", "Framer Motion", "SEO"],
     github: "https://github.com/aroshasampath/my-portfolio",
     liveUrl: "https://aroshasampathportfolio.vercel.app",
     image: portfolioImg,
   },
 ];
 
-const categories = [
-  { label: "All Projects", value: "all" },
-  { label: "Cyber Security & DevSecOps", value: "security" },
-  { label: "Full-Stack & AI", value: "fullstack" },
+const filters = [
+  { label: "All", value: "all" },
+  { label: "Security", value: "security" },
+  { label: "Full-stack & AI", value: "fullstack" },
 ];
 
-function Projects() {
-  const [selectedCategory, setSelectedCategory] = useState("all");
+const tiles = ["bg-ember text-ink", "bg-saffron text-ink", "bg-bone text-ink", "bg-ink-700 text-ember"];
 
-  const filteredProjects =
-    selectedCategory === "all"
-      ? projects
-      : projects.filter((p) => p.category === selectedCategory);
+function Projects() {
+  const [filter, setFilter] = useState("all");
+  const [open, setOpen] = useState(0);
+
+  const list = filter === "all" ? projects : projects.filter((p) => p.category === filter);
 
   return (
-    <section id="projects" aria-label="Featured Projects" className="border-b border-cyan-500/10 py-24 bg-slate-950">
+    <section id="projects" aria-label="Selected work" className="py-32">
       <div className="section-container">
-        
-        {/* Header */}
-        <div className="mb-8 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-          <div>
-            <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-cyan-400">Portfolio</p>
-            <h2 className="text-3xl font-extrabold tracking-tight text-white md:text-4xl lg:text-5xl">
-              Featured{" "}
-              <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-green-400 bg-clip-text text-transparent">
-                security &amp; web projects
-              </span>
+        <div className="mb-12 grid gap-6 lg:grid-cols-12">
+          <p className="eyebrow lg:col-span-3">(03) &mdash; Selected work</p>
+          <div className="lg:col-span-9">
+            <h2 className="display text-4xl leading-tight md:text-6xl">
+              Things I&rsquo;ve <span className="italic text-ember">built</span> &amp; <span className="italic text-saffron">broken</span>
             </h2>
+            <div className="mt-8 flex flex-wrap gap-2">
+              {filters.map((f) => (
+                <button
+                  key={f.value}
+                  onClick={() => {
+                    setFilter(f.value);
+                    setOpen(0);
+                  }}
+                  className={`rounded-full border px-5 py-2 text-sm font-medium transition-all duration-300 ${
+                    filter === f.value ? "border-bone bg-bone text-ink" : "border-bone/20 text-bone-dim hover:border-bone/60 hover:text-bone"
+                  }`}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
           </div>
-          <p className="max-w-md text-sm text-slate-400 leading-relaxed">
-            Hands-on software solutions combining practical cybersecurity defense tools, DevSecOps pipelines, AI platforms, and full-stack applications.
-          </p>
         </div>
 
-        {/* Category Filter Pills */}
-        <div className="mb-10 flex flex-wrap gap-2">
-          {categories.map((cat) => (
-            <button
-              key={cat.value}
-              onClick={() => setSelectedCategory(cat.value)}
-              className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-all duration-200 ${
-                selectedCategory === cat.value
-                  ? "bg-cyan-400 text-slate-950 shadow-[0_0_15px_rgba(34,211,238,0.35)] scale-105"
-                  : "border border-cyan-500/20 bg-slate-900/70 text-slate-300 hover:border-cyan-400/50 hover:text-white"
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
-        </div>
+        <ul className="border-t border-bone/15">
+          {list.map((p, i) => {
+            const isOpen = open === i;
+            return (
+              <li key={p.title} className="border-b border-bone/15">
+                <button
+                  onClick={() => setOpen(isOpen ? -1 : i)}
+                  aria-expanded={isOpen}
+                  className="group flex w-full items-center gap-4 py-6 text-left md:gap-8 md:py-8"
+                >
+                  <span className="w-8 font-mono text-xs text-bone-mute md:w-12">{String(i + 1).padStart(2, "0")}</span>
+                  <span className={`flex-1 font-display text-3xl font-light transition-all duration-300 md:text-5xl ${isOpen ? "italic text-ember" : "group-hover:translate-x-2 group-hover:text-saffron"}`}>
+                    {p.title}
+                  </span>
+                  <span className="hidden font-mono text-[11px] uppercase tracking-[0.18em] text-bone-mute md:block">{p.badge}</span>
+                  <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-bone/20 text-xs transition-all duration-300 ${isOpen ? "rotate-45 border-ember bg-ember text-ink" : "group-hover:border-saffron group-hover:text-saffron"}`}>
+                    <FaPlus />
+                  </span>
+                </button>
 
-        {/* Project Cards Grid */}
-        <motion.div layout className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          <AnimatePresence>
-            {filteredProjects.map((project) => (
-              <motion.article
-                layout
-                key={project.title}
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.35 }}
-                className="group cyber-border glow-box flex flex-col justify-between rounded-3xl bg-slate-900/80 p-6 backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(34,211,238,0.15)]"
-              >
-                <div>
-                  {/* Image or Cyber Icon Header Container */}
-                  <div className="relative mb-5 h-48 overflow-hidden rounded-2xl border border-cyan-500/20 bg-slate-950">
-                    {project.image ? (
-                      <img
-                        src={project.image}
-                        alt={`${project.title} - Project Showcase by Arosha Sampath`}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    ) : (
-                      <div className={`relative flex h-full w-full flex-col items-center justify-center bg-gradient-to-br ${project.accent || "from-cyan-500/20 to-slate-950"}`}>
-                        <div className="absolute inset-0 cyber-grid opacity-25"></div>
-                        <div className="relative z-10 flex h-20 w-20 items-center justify-center rounded-2xl border border-cyan-500/30 bg-slate-950/90 shadow-[0_0_25px_rgba(34,211,238,0.2)] transition-transform duration-500 group-hover:scale-110">
-                          {project.icon}
-                        </div>
-                        <span className="relative z-10 mt-3 text-[11px] font-mono uppercase tracking-widest text-slate-400">
-                          {project.tech[0]} • {project.tech[1]}
-                        </span>
-                      </div>
-                    )}
-                    <div className="absolute top-3 right-3 z-10">
-                      <span className="rounded-full border border-cyan-400/40 bg-slate-950/90 px-3 py-1 text-xs font-semibold text-cyan-400 backdrop-blur-md">
-                        {project.badge}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Title */}
-                  <h3 className="mb-3 text-xl font-bold text-white transition group-hover:text-cyan-400">
-                    {project.title}
-                  </h3>
-
-                  {/* Description */}
-                  <p className="mb-4 text-sm leading-relaxed text-slate-300">
-                    {project.description}
-                  </p>
-
-                  {/* Highlights List */}
-                  <div className="mb-5 space-y-1.5 border-t border-b border-cyan-500/10 py-3.5">
-                    {project.highlights.map((h, i) => (
-                      <div key={i} className="flex items-start gap-2 text-xs text-slate-300">
-                        <FaCheckCircle className="mt-0.5 shrink-0 text-green-400" />
-                        <span>{h}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  {/* Tech Pills */}
-                  <div className="mb-6 flex flex-wrap gap-1.5">
-                    {project.tech.map((item, i) => (
-                      <span
-                        key={i}
-                        className="rounded-lg border border-cyan-500/15 bg-slate-950 px-2.5 py-1 text-xs font-medium text-slate-300"
-                      >
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Action CTAs */}
-                  <div className="flex gap-2.5">
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`View ${project.title} source code on GitHub`}
-                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-green-400/30 bg-slate-950/80 py-2.5 text-sm font-semibold text-green-400 transition-all duration-200 hover:border-cyan-400 hover:bg-slate-900 hover:text-cyan-400"
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
                     >
-                      <FaGithub className="text-base" />
-                      <span>GitHub</span>
-                    </a>
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Visit ${project.title} live deployment`}
-                        className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-2.5 text-sm font-semibold text-cyan-400 transition-all duration-200 hover:border-cyan-400 hover:bg-cyan-500/20"
-                      >
-                        <FaExternalLinkAlt className="text-xs" />
-                        <span>Live</span>
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </motion.article>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+                      <div className="grid gap-10 pb-12 pl-12 md:grid-cols-12 md:pl-20">
+                        <div className="md:col-span-7">
+                          <p className="text-lg leading-relaxed text-bone-dim">{p.description}</p>
+                          <ul className="mt-6 space-y-2.5">
+                            {p.highlights.map((h) => (
+                              <li key={h} className="flex gap-3 text-sm text-bone">
+                                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-saffron" />
+                                {h}
+                              </li>
+                            ))}
+                          </ul>
+                          <div className="mt-6 flex flex-wrap gap-2">
+                            {p.tech.map((t) => (
+                              <span key={t} className="rounded-full border border-bone/15 px-3 py-1 font-mono text-[11px] text-bone-dim">
+                                {t}
+                              </span>
+                            ))}
+                          </div>
+                          <div className="mt-8 flex flex-wrap gap-3">
+                            <a href={p.github} target="_blank" rel="noopener noreferrer" className="btn-solid !py-3">
+                              <FaGithub /> Source code
+                            </a>
+                            {p.liveUrl && (
+                              <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-line !py-3">
+                                Live site <FaArrowRight className="text-xs" />
+                              </a>
+                            )}
+                          </div>
+                        </div>
 
+                        <div className="md:col-span-5">
+                          {p.image ? (
+                            <img src={p.image} alt={`${p.title} preview`} loading="lazy" decoding="async" className="aspect-[16/10] w-full rounded-2xl border border-bone/15 object-cover object-top" />
+                          ) : (
+                            <div className={`relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl ${tiles[i % tiles.length]}`}>
+                              <span className="absolute -bottom-6 -right-2 font-display text-[9rem] italic leading-none opacity-15">{p.title[0]}</span>
+                              <p.Icon className="relative text-7xl" />
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </li>
+            );
+          })}
+        </ul>
+
+        <p className="mt-10 text-sm text-bone-mute">
+          More on{" "}
+          <a href="https://github.com/aroshasampath" target="_blank" rel="noopener noreferrer" className="text-bone underline decoration-ember underline-offset-4 hover:text-ember">
+            github.com/aroshasampath
+          </a>
+        </p>
       </div>
     </section>
   );
 }
 
 export default Projects;
+

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aroshasampath.github.io/my-portfolio/sitemap.xml
+Sitemap: https://aroshasampathportfolio.vercel.app/sitemap.xml

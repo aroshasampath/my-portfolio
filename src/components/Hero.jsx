@@ -1,226 +1,135 @@
 import { motion } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
-import { FaGithub, FaLinkedin, FaDownload, FaArrowRight, FaShieldAlt, FaAward, FaGraduationCap } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaArrowDown, FaArrowRight } from "react-icons/fa";
 import { HiOutlineMail } from "react-icons/hi";
 import profileImg from "../assets/profile.jpg";
 
+const stats = [
+  { value: "7+", label: "Certifications" },
+  { value: "10+", label: "GitHub projects" },
+  { value: "SLIIT", label: "BSc (Hons) IT" },
+];
+
+
+const reveal = (delay = 0) => ({
+  initial: { opacity: 0, y: 28 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] },
+});
+
 function Hero() {
-  const stats = [
-    { label: "Certifications", value: "7+", icon: <FaAward className="text-cyan-400" /> },
-    { label: "GitHub Projects", value: "10+", icon: <FaShieldAlt className="text-green-400" /> },
-    { label: "University", value: "SLIIT", icon: <FaGraduationCap className="text-cyan-400" /> },
-  ];
-
   return (
-    <section
-      id="home"
-      aria-label="Introduction and Summary"
-      className="relative flex min-h-[calc(100vh-60px)] flex-col justify-center overflow-hidden border-b border-cyan-500/10 bg-slate-950 pt-12 pb-16"
-    >
-      {/* Background Ambience */}
-      <div className="absolute inset-0 cyber-grid opacity-10 pointer-events-none"></div>
-      <div className="absolute inset-0 noise-overlay pointer-events-none"></div>
-      <div className="absolute top-20 left-10 h-80 w-80 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none"></div>
-      <div className="absolute bottom-10 right-10 h-80 w-80 rounded-full bg-green-400/10 blur-3xl pointer-events-none"></div>
+    <section id="top" aria-label="Introduction" className="relative overflow-hidden pb-16 pt-24">
+      {/* soft warm light */}
+      <div className="pointer-events-none absolute -left-40 top-10 h-[480px] w-[480px] rounded-full bg-ember/10 blur-[120px]" />
+      <div className="pointer-events-none absolute -right-32 bottom-0 h-[380px] w-[380px] rounded-full bg-saffron/10 blur-[120px]" />
 
-      <div className="section-container relative z-10">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
-          
-          {/* LEFT: Introduction & Actions */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7 }}
-            className="text-center lg:col-span-7 lg:text-left"
-          >
-            {/* Live Availability Badge */}
-            <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-green-400/30 bg-slate-900/90 px-4 py-1.5 text-xs font-semibold tracking-wide text-green-400 shadow-[0_0_15px_rgba(74,222,128,0.15)] backdrop-blur-md">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75"></span>
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-green-400"></span>
-              </span>
-              <span>Available for Opportunities &amp; Internships</span>
-            </div>
+      <div className="section-container relative">
+        <div className="grid items-center gap-16 lg:grid-cols-12">
+          {/* Text */}
+          <div className="lg:col-span-7">
 
-            <p className="mb-2 text-sm font-semibold uppercase tracking-[0.25em] text-cyan-400">
-              Cyber Security Student &amp; Developer
-            </p>
 
-            <h1 className="mb-4 text-4xl font-extrabold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-6xl xl:text-7xl">
-              Hi, I&apos;m{" "}
-              <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-green-400 bg-clip-text text-transparent glow-text">
-                Arosha Sampath
-              </span>
-            </h1>
+            <motion.h1 {...reveal(0.1)} className="display text-[clamp(3.2rem,8.5vw,7.5rem)] leading-[0.88]">
+              Arosha
+              <br />
+              <span className="italic text-ember">Sampath</span>
+            </motion.h1>
 
-            {/* Typewriter text */}
-            <div className="mb-6 flex min-h-[44px] items-center justify-center text-xl font-semibold text-white sm:text-2xl md:text-3xl lg:justify-start">
-              <span className="text-slate-400 mr-2.5">Focus:</span>
+            <motion.div {...reveal(0.25)} className="mt-6 flex flex-wrap items-baseline gap-x-3 font-display text-2xl font-light text-bone-dim md:text-3xl">
+              <span>I&rsquo;m into</span>
               <TypeAnimation
-                sequence={[
-                  "Cyber Security & DevSecOps",
-                  1800,
-                  "Secure Full-Stack Developer",
-                  1800,
-                  "AI Security & CTF Builder",
-                  1800,
-                  "Ethical Hacking Enthusiast",
-                  1800,
-                ]}
+                sequence={["cyber security", 1800, "DevSecOps", 1800, "secure full-stack apps", 1800, "AI threat detection", 1800]}
                 wrapper="span"
-                speed={60}
+                speed={55}
                 repeat={Infinity}
-                className="text-green-400 font-bold"
+                className="italic text-saffron"
+              />
+            </motion.div>
+
+            <motion.p {...reveal(0.35)} className="mt-6 max-w-xl text-lg leading-relaxed text-bone-dim">
+              Undergraduate at SLIIT who attacks systems to understand them, then builds software that holds up under attack &mdash; from CTF platforms and phishing detectors to full-stack products.
+            </motion.p>
+
+            <motion.div {...reveal(0.45)} className="mt-8 flex flex-wrap gap-3">
+              <a href="#projects" className="btn-solid">
+                See my work <FaArrowRight className="text-xs" />
+              </a>
+              <a href="/aroshasampathpremathilaka_cv.pdf" download className="btn-line">
+                Download CV
+              </a>
+            </motion.div>
+
+            <motion.div {...reveal(0.55)} className="mt-9 flex flex-wrap items-center gap-x-10 gap-y-6 border-t border-bone/10 pt-6">
+              <div className="flex gap-3">
+                {[
+                  { href: "https://github.com/aroshasampath", label: "GitHub", icon: <FaGithub /> },
+                  { href: "https://www.linkedin.com/in/aroshasampath", label: "LinkedIn", icon: <FaLinkedin /> },
+                  { href: "mailto:aroshasampath2004@gmail.com", label: "Email", icon: <HiOutlineMail /> },
+                ].map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target={s.href.startsWith("http") ? "_blank" : undefined}
+                    rel="noopener noreferrer"
+                    aria-label={`Arosha Sampath on ${s.label}`}
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-bone/20 text-lg text-bone-dim transition-all duration-300 hover:-translate-y-1 hover:border-ember hover:bg-ember hover:text-ink"
+                  >
+                    {s.icon}
+                  </a>
+                ))}
+              </div>
+              <dl className="flex gap-8">
+                {stats.map((s) => (
+                  <div key={s.label}>
+                    <dt className="sr-only">{s.label}</dt>
+                    <dd className="font-display text-3xl font-light leading-none">{s.value}</dd>
+                    <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-bone-mute">{s.label}</p>
+                  </div>
+                ))}
+              </dl>
+            </motion.div>
+          </div>
+
+          {/* Portrait */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="relative mx-auto w-full max-w-[420px] lg:col-span-5" style={{ width: "min(100%, 420px, calc((100vh - 150px) * 0.848))" }}
+          >
+            <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-t-[999px] rounded-b-3xl bg-ember" />
+            <div style={{ aspectRatio: "863 / 1017" }} className="relative overflow-hidden rounded-t-[999px] rounded-b-3xl border border-bone/20 bg-ink-700">
+              <img
+                src={profileImg}
+                alt="Portrait of Arosha Sampath"
+                loading="eager"
+                className="h-full w-full object-cover grayscale contrast-110 transition duration-700 hover:grayscale-0"
               />
             </div>
 
-            <p className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg lg:mx-0">
-              Passionate about cybersecurity defense, DevSecOps automation, AI-powered threat detection, and developing resilient full-stack applications. Dedicated to continuous learning and building secure digital architectures.
-            </p>
-
-            {/* Action Buttons */}
-            <div className="mb-10 flex flex-wrap justify-center gap-3.5 lg:justify-start">
-              <a
-                href="#projects"
-                className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-teal-400 px-6 py-3 font-semibold text-slate-950 shadow-[0_0_20px_rgba(34,211,238,0.3)] transition-all duration-200 hover:shadow-[0_0_25px_rgba(34,211,238,0.5)] hover:scale-[1.02]"
-              >
-                <span>View Projects</span>
-                <FaArrowRight className="text-xs transition-transform duration-200 group-hover:translate-x-1" />
-              </a>
-
-              <a
-                href="#contact"
-                className="rounded-xl border border-cyan-500/30 bg-slate-900/80 px-6 py-3 font-semibold text-cyan-400 backdrop-blur-md transition-all duration-200 hover:border-cyan-400 hover:bg-slate-800/90"
-              >
-                Contact Me
-              </a>
-
-              <a
-                href="/aroshasampathpremathilaka_cv.pdf"
-                download
-                aria-label="Download Arosha Sampath CV (PDF)"
-                className="inline-flex items-center gap-2 rounded-xl border border-green-400/30 bg-slate-900/80 px-5 py-3 font-semibold text-green-400 backdrop-blur-md transition-all duration-200 hover:border-green-400 hover:bg-slate-800/90"
-              >
-                <FaDownload className="text-sm" />
-                <span>CV</span>
-              </a>
-            </div>
-
-            {/* Social Links */}
-            <div className="flex items-center justify-center gap-4 text-xl text-slate-400 lg:justify-start">
-              <span className="text-xs uppercase tracking-widest text-slate-500 font-semibold">Connect:</span>
-              <a
-                href="https://github.com/aroshasampath"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Arosha Sampath on GitHub"
-                className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-500/20 bg-slate-900/80 transition-all duration-200 hover:border-cyan-400 hover:text-cyan-400 hover:scale-105 hover:shadow-[0_0_15px_rgba(34,211,238,0.25)]"
-              >
-                <FaGithub />
-              </a>
-
-              <a
-                href="https://www.linkedin.com/in/aroshasampath"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Arosha Sampath on LinkedIn"
-                className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-500/20 bg-slate-900/80 transition-all duration-200 hover:border-cyan-400 hover:text-cyan-400 hover:scale-105 hover:shadow-[0_0_15px_rgba(34,211,238,0.25)]"
-              >
-                <FaLinkedin />
-              </a>
-
-              <a
-                href="mailto:sampatharosha5@gmail.com"
-                aria-label="Send email to Arosha Sampath"
-                className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-500/20 bg-slate-900/80 transition-all duration-200 hover:border-cyan-400 hover:text-cyan-400 hover:scale-105 hover:shadow-[0_0_15px_rgba(34,211,238,0.25)]"
-              >
-                <HiOutlineMail />
-              </a>
-            </div>
-          </motion.div>
-
-          {/* RIGHT: Profile Portrait Card with Floating Badges */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.15 }}
-            className="relative mx-auto flex items-center justify-center lg:col-span-5"
-          >
-            {/* Ambient Backlight */}
-            <div className="absolute -inset-4 rounded-3xl bg-gradient-to-r from-cyan-500/20 via-teal-500/10 to-green-500/20 blur-2xl opacity-70"></div>
-
-            {/* Outer Cyber Card Frame */}
-            <div className="relative z-10 w-full max-w-[340px] sm:max-w-[380px] rounded-3xl border border-cyan-500/30 bg-slate-900/70 p-3.5 shadow-2xl backdrop-blur-xl">
-              
-              {/* Photo Container */}
-              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-cyan-500/20 bg-slate-950">
-                <img
-                  src={profileImg}
-                  alt="Arosha Sampath - Cyber Security Specialist &amp; Full-Stack Developer"
-                  className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-105"
-                  loading="eager"
-                />
-                
-                {/* Subtle Gradient Shade at Bottom of Photo */}
-                <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent"></div>
-
-                <div className="absolute bottom-3 inset-x-3 text-center">
-                  <p className="text-base font-bold text-white tracking-wide">Arosha Sampath</p>
-                  <p className="text-xs text-cyan-400 font-medium">BSc (Hons) IT • Cyber Security</p>
-                </div>
+            {/* rotating seal */}
+            <div className="absolute -left-10 top-20 h-28 w-28">
+              <div className="absolute inset-0 rounded-full bg-ink" />
+              <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full animate-spin-slow" aria-hidden="true">
+                <defs>
+                  <path id="seal" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0" />
+                </defs>
+                <text className="fill-bone font-mono" style={{ fontSize: "8.4px", letterSpacing: "2.4px" }}>
+                  <textPath href="#seal">CYBER SECURITY • FULL-STACK •</textPath>
+                </text>
+              </svg>
+              <div className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-saffron text-ink">
+                <FaArrowDown />
               </div>
-
-              {/* Floating Badge 1: Top Right */}
-              <motion.div
-                animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -top-3 -right-3 rounded-xl border border-cyan-400/40 bg-slate-900/95 px-3 py-2 text-xs font-semibold text-cyan-300 shadow-[0_0_15px_rgba(34,211,238,0.25)] backdrop-blur-md"
-              >
-                <div className="flex items-center gap-1.5">
-                  <FaShieldAlt className="text-green-400 text-sm" />
-                  <span>Cyber Security</span>
-                </div>
-              </motion.div>
-
-              {/* Floating Badge 2: Bottom Left */}
-              <motion.div
-                animate={{ y: [0, 6, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                className="absolute -bottom-3 -left-3 rounded-xl border border-green-400/40 bg-slate-900/95 px-3 py-2 text-xs font-semibold text-green-300 shadow-[0_0_15px_rgba(74,222,128,0.2)] backdrop-blur-md"
-              >
-                <div className="flex items-center gap-1.5">
-                  <FaAward className="text-cyan-400 text-sm" />
-                  <span>CEH Certified</span>
-                </div>
-              </motion.div>
             </div>
           </motion.div>
-
         </div>
-
-        {/* Quick Stats Bar */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="mt-16 grid grid-cols-3 gap-3 rounded-2xl border border-cyan-500/20 bg-slate-900/60 p-4 sm:p-6 backdrop-blur-md md:gap-6"
-        >
-          {stats.map((stat, i) => (
-            <div key={i} className="flex flex-col items-center justify-center text-center">
-              <div className="mb-1.5 flex items-center gap-1.5 text-xl sm:text-2xl font-extrabold text-white">
-                {stat.icon}
-                <span className="bg-gradient-to-r from-cyan-400 to-green-400 bg-clip-text text-transparent">
-                  {stat.value}
-                </span>
-              </div>
-              <p className="text-xs sm:text-sm font-medium text-slate-400">{stat.label}</p>
-            </div>
-          ))}
-        </motion.div>
-
       </div>
+
     </section>
   );
 }
 
 export default Hero;
+

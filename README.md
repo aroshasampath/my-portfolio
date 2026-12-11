@@ -1,21 +1,27 @@
-🚀 Portfolio Website
+# Arosha Sampath - Portfolio
 
-This is my personal portfolio website, designed and developed to showcase my skills, projects, and journey as a Cyber Security & Full-Stack Development student.
+Personal portfolio of **Arosha Sampath**, BSc (Hons) IT student (Cyber Security) at SLIIT.
 
-The site highlights my work in secure system development, modern web applications, and networking-based projects. It reflects both my technical knowledge and my passion for building efficient, user-focused solutions.
+**Live:** https://aroshasampathportfolio.vercel.app
 
-🔥 Features
-Modern cyber-inspired UI design
-Project showcase with real-world applications
-Skills in MERN stack, Python, and Networking
-Certifications and learning milestones
-Responsive and performance-optimized
+## Stack
+React 19 + Vite, Tailwind CSS, Framer Motion, EmailJS (contact form).
 
-🛠️ Tech Stack
-React (Vite)
-Tailwind CSS
-JavaScript
-Framer Motion
+## Run locally
+```bash
+npm install
+npm run dev
+```
 
-🎯 Purpose
-To create a strong online presence and demonstrate my ability to design, develop, and present secure and scalable applications.
+Create a `.env` file with your EmailJS keys:
+
+```
+VITE_EMAILJS_SERVICE_ID=...
+VITE_EMAILJS_TEMPLATE_ID=...
+VITE_EMAILJS_PUBLIC_KEY=...
+```
+
+## Scripts
+- `npm run dev` - start the dev server
+- `npm run build` - production build
+- `npm run lint` - run ESLint

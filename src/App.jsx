@@ -1,4 +1,4 @@
-import Navbar from "./components/Navbar";
+﻿import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Skills from "./components/Skills";
@@ -10,7 +10,7 @@ import BackToTop from "./components/BackToTop";
 
 function App() {
   return (
-    <div className="bg-slate-950 text-white min-h-screen overflow-x-hidden">
+    <div className="min-h-screen overflow-x-hidden bg-ink text-bone">
       <Navbar />
       <main id="main-content">
         <Hero />
@@ -27,3 +27,4 @@ function App() {
 }
 
 export default App;
+
