@@ -104,7 +104,7 @@ function Hero() {
                 src={profileImg}
                 alt="Portrait of Arosha Sampath"
                 loading="eager"
-                className="h-full w-full object-cover grayscale contrast-110 transition duration-700 hover:grayscale-0"
+                className="h-full w-full object-cover"
               />
             </div>
 
